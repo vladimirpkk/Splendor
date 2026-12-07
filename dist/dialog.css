@@ -1,0 +1,59 @@
+#overlay:empty {display:none}
+#overlay {position:fixed;inset:0;z-index:50;color:#17273a;font-family:"PingFang SC","Helvetica Neue","Noto Sans CJK SC",sans-serif;}
+.gd-backdrop {height:100%;width:100%;background:rgba(29,45,58,.29);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));box-sizing:border-box;}
+.gd-panel {--blue:#2354cb;--muted:#5c6b7b;color-scheme:light;box-sizing:border-box;display:flex;flex-direction:column;position:relative;isolation:isolate;width:min(100%,440px);max-height:100%;overflow:hidden;padding:clamp(18px,2.5vw,28px);outline:0;border:1px solid #fffc;border-radius:23px;background:#fcfbf7;box-shadow:0 26px 84px -18px #1d304275,0 6px 20px -9px #172a3a4d;animation:gd-arrive .16s ease-out;}
+.gd-panel *, .gd-panel *:before,.gd-panel *:after {box-sizing:border-box;}
+.gd-panel>header {display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;gap:12px;flex-shrink:0;}
+.gd-panel h2 {font:750 clamp(23px,3.3vw,30px)/1.22 "PingFang SC","Noto Sans CJK SC",sans-serif;letter-spacing:-.04em;margin:5px 0 0;color:#17273a;}
+.gd-eyebrow {color:#496280;font:650 12px/1.45 "Helvetica Neue","PingFang SC",sans-serif;letter-spacing:.12em;}
+.gd-content {overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;min-height:0;padding:3px 1px 0;scrollbar-width:thin;}
+.gd-panel footer {display:flex;gap:10px;flex-shrink:0;padding-top:17px;}
+.gd-panel button {touch-action:manipulation;cursor:pointer;font:inherit;color:inherit;}
+.gd-close {border:0;border-radius:50%;background:#ecede8;width:48px;height:48px;font-size:26px!important;font-weight:300!important;line-height:1;}
+.gd-btn {min-height:48px;padding:10px 14px;border:0;border-radius:12px;background:transparent;font-weight:650!important;transition:transform .12s,filter .12s;}
+.gd-panel footer .gd-btn {flex:1;}
+.gd-panel .primary {background:var(--blue);color:#fff;}
+.gd-panel .secondary {background:#eaece8;color:#25384b;}
+.gd-panel button:disabled {color:#69737b;background:#e7e8e4;box-shadow:none;cursor:default;}
+.gd-panel button:not(:disabled):active {transform:scale(.975);filter:brightness(.97);}
+.gd-panel button:focus-visible,.gd-panel summary:focus-visible {outline:3px solid #6497ff;outline-offset:2px;}
+.gd-content p {font-size:15.5px;line-height:1.7;color:#526274;margin:10px 0;}
+.gd-content p.gd-lead {font-size:19px;color:#172b43;font-weight:650;}
+.gd-content h3 {font-size:17px;color:#203754;margin:17px 0 4px;}
+.gd-info,.gd-adjust,.gd-option {display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #dce0dc;min-height:45px;}
+.gd-info>span:first-child,.gd-adjust small {font-size:14px;color:var(--muted);}
+.gd-info>div {display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px;}
+.gd-zero,.gd-note {font-size:14px;color:#394e62;}
+.gd-chip {display:inline-flex;align-items:center;gap:3px;white-space:nowrap;}
+.gd-chip b,.gd-adjust>b {font:700 16px/1 "Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums;}
+.gd-chip .ga-gem,.gd-adjust .ga-gem,.gd-art .ga-gem {width:21px;height:21px;display:inline-block;vertical-align:middle;}
+.gd-art {height:clamp(98px,19vh,156px);margin:3px 0 8px;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 15px;background-position:center;background-size:cover;background-color:#819181;border-radius:13px;color:white;text-shadow:0 1px 3px #182638a0;}
+.gd-art>span {display:flex;align-items:center;gap:5px;font-size:15px;font-weight:650;}
+.gd-art>b {font:750 28px/1 "Helvetica Neue",sans-serif;letter-spacing:-.04em;}
+.gd-art small {font:550 13px "PingFang SC",sans-serif;}
+.gd-payment summary {min-height:48px;cursor:pointer;line-height:48px;color:var(--blue);font-size:15px;font-weight:650;}
+.gd-adjust label {margin-right:auto;display:flex;align-items:center;gap:6px;font-size:15px;}
+.gd-adjust {padding:3px 0;}
+.gd-adjust>b {min-width:18px;text-align:center;}
+.gd-step {width:48px;padding:2px;background:#e7edf3;color:#203d6a;border-radius:13px;}
+.gd-choice {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px;}
+.gd-choice button,.gd-handcard,.gd-option {border:1px solid #d4dadb;border-radius:12px;background:white;padding:13px;}
+.gd-choice button {display:grid;gap:4px;text-align:left;min-height:70px;}
+.gd-choice button[aria-pressed=true] {background:#e9efff;border:2px solid var(--blue);padding:12px;color:#214aa6;}
+.gd-choice span {font-size:14px;color:var(--muted);}
+.gd-hand {display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:9px;}
+.gd-handcard {padding:0;overflow:hidden;box-shadow:0 3px 8px #28374512;}
+.gd-handcard .gd-art {border:0;margin:0;border-radius:0;min-height:77px;height:85px;flex-wrap:wrap;padding:6px;}
+.gd-handcard>span {display:flex;gap:4px;flex-wrap:wrap;padding:8px;}
+.gd-option {width:100%;margin:8px 0;min-height:52px;}
+.gd-option>span {display:flex;gap:10px;}
+.gd-rules b {color:#243a55;}
+.gd-rotated {transform:rotate(180deg);}
+.ga-toast {position:fixed;z-index:60;inset:auto auto max(18px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);max-width:92vw;border-radius:14px;padding:10px 20px;background:#1f3449;color:#fff;box-shadow:0 5px 22px #2a36482b;font:600 14px/1.5 "PingFang SC","Noto Sans CJK SC",sans-serif;text-align:center;pointer-events:none;opacity:0;transition:opacity .15s;}
+.ga-toast.shown {opacity:1;}
+@keyframes gd-arrive {from {opacity:.2;scale:.985;}to {opacity:1;scale:1;}}
+@media (max-height:580px) {.gd-art{height:70px;}.gd-panel{padding:15px;}.gd-panel>header{padding-bottom:6px;}.gd-panel footer{padding-top:8px;}}
+@media(prefers-reduced-motion:reduce){.gd-panel,.ga-toast,.gd-btn{animation:none;transition:none;}}
+.gd-moving-piece {position:fixed;z-index:48;display:grid;place-items:center;width:30px;height:30px;pointer-events:none;filter:drop-shadow(0 4px 4px #263b542e);}
+.gd-moving-piece img,.gd-moving-piece .ga-gem {width:100%;height:100%;object-fit:contain;}
+.gd-flying-back {width:22px;height:29px;border:2px solid #fff;border-radius:4px;background:linear-gradient(120deg,#2c6fcb,#153e82);box-shadow:0 0 0 1px #3466a4;}
