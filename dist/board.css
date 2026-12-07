@@ -321,6 +321,19 @@ button:focus-visible { outline:3px solid #235fd6; outline-offset:3px; z-index:2;
   .ga-card,.ga-token-art img { transition:none; }
 }
 body {padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);}
+.ga-card,.gd-handcard { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+.ga-card img,.gd-handcard img { -webkit-user-drag:none; }
+#purchase-hint {
+  position:fixed; z-index:55; pointer-events:none; width:max-content; max-width:min(275px,calc(100vw - 16px));
+  border:1px solid #304459; border-radius:12px; padding:10px 13px; background:#1c3044; color:#fff;
+  box-shadow:0 5px 20px #14283a38; font:500 14px/1.5 var(--sans);
+}
+#purchase-hint[hidden] { display:none; }
+#purchase-hint strong,#purchase-hint span { display:block; }
+#purchase-hint strong { color:#ffe1a6; font-size:15px; }
+#purchase-hint.can-buy strong { color:#a9eaca; }
+#purchase-hint span { margin-top:2px; }
+#purchase-hint.is-rotated { transform:rotate(180deg); }
 .ga-dot.ga-col-0 {border-radius:2px 60% 60% 60%;transform:rotate(45deg) scale(.84);}
 .ga-dot.ga-col-1 {border-radius:38%;}
 .ga-dot.ga-col-2 {border-radius:18%;transform:scaleX(.83);}

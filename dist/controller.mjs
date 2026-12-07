@@ -1,5 +1,6 @@
 import {newGame, act, quote} from './engine.mjs';
 import {renderBoard, gem, art} from './board.mjs';
+import {installPurchaseHint} from './purchase-hint.mjs';
 
 const board = document.querySelector('#board');
 const overlay = document.querySelector('#overlay');
@@ -61,6 +62,7 @@ function isFull() {
     matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: standalone)').matches);
 }
 function draw() {
+  hidePurchaseHint();
   renderBoard(board,state,{facing, selectedTokens:selected, last, full:isFull(), canExitFull:!!(document.fullscreenElement || document.webkitFullscreenElement), expanded, storageError});
 }
 function toast(message) {
@@ -70,11 +72,13 @@ function toast(message) {
   toastTimer = setTimeout(() => notification.classList.remove('shown'),2500);
 }
 function open(view) {
+  hidePurchaseHint();
   if (!modal) previousFocus = document.activeElement;
   modal = view;
   paintDialog();
 }
 function close(focus=true) {
+  hidePurchaseHint();
   modal = null;
   overlay.replaceChildren();
   board.inert = false;
@@ -148,6 +152,34 @@ const handCard = id => state.players[state.turn].reserved.find(c=>String(c.id)==
 const nobleById = id => state.nobles.find(n=>String(n.id)===String(id));
 const owned = () => state.players[state.turn];
 
+function missingAfterGold(q) {
+  return Math.max(0, q.pay[5] - owned().tokens[5]);
+}
+function tokenList(counts) {
+  return counts.flatMap((n,c) => n ? [names[c]+' ×'+n] : []).join('、');
+}
+const hidePurchaseHint = installPurchaseHint(node => {
+  if (state.phase !== 'action') return;
+  const inHand = node.dataset.cmd === 'hand-card';
+  if (inHand ? modal?.kind !== 'hand' : modal) return;
+  const card = inHand ? handCard(node.dataset.id) : marketCard(node.dataset.id);
+  if (!card) return;
+  const q = quote(state,card);
+  let detail;
+  if (q.canBuy) {
+    detail = sum(q.pay) ? '支付 '+tokenList(q.pay) : '折扣已覆盖全部费用，无需筹码';
+  } else {
+    const gaps = q.cost.map((n,c) => n - q.pay[c]);
+    const gold = owned().tokens[5];
+    detail = gold ? '缺 '+tokenList(gaps)+'，黄金可抵 '+gold+' 枚' : tokenList(gaps);
+  }
+  return {
+    canBuy:q.canBuy, rotated:facing && state.turn === 1,
+    title:seats[state.turn]+' · '+(q.canBuy ? '可以购买' : '还差 '+missingAfterGold(q)+' 枚'),
+    detail
+  };
+});
+
 function cardView(card, fromHand=false) {
   if (!card) return;
   const q = quote(state,card);
@@ -187,8 +219,7 @@ function paintDialog() {
           content+='<details class="gd-payment" '+(modal.edit?'open':'')+'><summary>调整黄金替付</summary><p>减少一种宝石的支付数量，就会用黄金补足。</p>'+q.cost.map((v,c)=>v?`<div class="gd-adjust"><label>${gem(c)} ${names[c]}</label>${stepControl('pay-minus',c,'−',pay[c]===0||pay[5]>=p.tokens[5],'少付一枚'+names[c])}<b>${pay[c]}</b>${stepControl('pay-plus',c,'+',pay[5]===0||pay[c]>=v||pay[c]>=p.tokens[c],'多付一枚'+names[c])}</div>`:'').join('')+'</details>';
         }
       } else {
-        const lack=q.cost.map((v,c)=>Math.max(v-p.tokens[c],0));
-        content+=infoRow('尚缺',`<span class="gd-note">${sum(lack)-p.tokens[5]} 枚（已计入黄金）</span>`);
+        content+=infoRow('尚缺',`<span class="gd-note">${missingAfterGold(q)} 枚（已计入黄金）</span>`);
       }
       let footer = modal.fromHand ? btn('hand-back','返回手牌','secondary') : btn('reserve','预留此牌',q.canBuy?'secondary':'primary',p.reserved.length>=3?'disabled title="手牌已满"':'');
       footer+=btn('buy','确认购买','primary',q.canBuy?'':'disabled');

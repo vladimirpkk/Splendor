@@ -133,7 +133,8 @@ function actionArea(state,ui) {
     const title={discard:'归还超额筹码',noble:'选择来访贵族',over:'查看终局'}[phase]||'继续';
     return '<div class="ga-action-row"><div class="ga-turn-line"><b>'+(phase==='over'?'本局结束':SEATS[state.turn]+'行动')+'</b></div><button class="ga-primary" data-action="resume-phase">'+title+'</button></div>';
   }
-  const help=selected.length?'已选 '+selected.map(i=>SHORT_COLORS[i]).join(' · '):'选取筹码，或点一张发展牌';
+  const help=selected.length?'已选 '+selected.map(i=>SHORT_COLORS[i]).join(' · '):
+    (matchMedia('(hover: none)').matches?'选筹码或点牌，长按牌看差额':'选筹码或点牌，悬停看差额');
   const kinds=new Set(selected).size, needed=Math.min(3,state.bank.slice(0,5).filter(n=>n>0).length);
   const legal=selected.length>0 && (kinds===selected.length && kinds===needed || selected.length===2 && kinds===1 && state.bank[selected[0]]>=4);
   return '<div class="ga-action-row"><div class="ga-turn-line"><span class="ga-turn-mark">'+seatIcon(state.turn)+'</span><div><b>'+SEATS[state.turn]+'行动</b><span>'+help+'</span></div></div><div class="ga-confirm-group">'+(selected.length?'<button class="ga-clear" data-action="clear-take">清除</button>':'')+'<button class="ga-primary" data-action="confirm-take" '+(!legal?'disabled':'')+'>'+icon('check')+'确认拿取</button></div></div>';
